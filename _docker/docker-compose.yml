@@ -1,0 +1,115 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+services:
+  # --------------------------------------------------------------------------
+  # PostgreSQL: the importer's projections of the guideline, ontology and use
+  # case topics, and the consumers' read positions next to them.
+  # --------------------------------------------------------------------------
+  excel-importer-postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ExcelImporter
+      POSTGRES_PASSWORD: ${EXCELIMPORT_POSTGRES_PASSWORD}
+      POSTGRES_DB: ExcelImporterDB
+    volumes:
+      # Long "type: bind" form so `docker compose config --no-path-resolution` keeps
+      # the ${VOLUME_BASE_PATH} source intact (short form gets mis-typed as a volume).
+      - type: bind
+        source: ${VOLUME_BASE_PATH}/excelimport/postgres/
+        # PG18 keeps its data in a major-versioned subdirectory (/var/lib/postgresql/18/docker),
+        # so the mount covers the parent rather than .../data.
+        target: /var/lib/postgresql
+    networks:
+      - internal
+    healthcheck:
+      # Every check starts a process in the container: often while starting, rarely once healthy.
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-d", "ExcelImporterDB", "-U", "ExcelImporter"]
+      interval: 5m
+      timeout: 5s
+      retries: 3
+      start_period: 5m
+      start_interval: 2s
+
+  excel-importer-server:
+    image: ${IMAGE_BASE_PATH}/excel-importer-server:${EXCELIMPORT_SERVER_TAG}
+    restart: unless-stopped
+    environment:
+      # Environmental
+      ASPNETCORE_ENVIRONMENT: Production
+      # The client app-excel-importer; the platform host creates it with this secret (label app.client.secret).
+      KEYCLOAK_CLIENT_ID: app-excel-importer
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET}
+      # Kafka: the broker and the token endpoint. The service logs in with KEYCLOAK_CLIENT_ID and
+      # KEYCLOAK_CLIENT_SECRET. The guideline, ontology and use case
+      # topics come with their projection packages; consumer groups, the published topic and all
+      # tuning are fixed in code.
+      Kafka__Address: ${KAFKA_ADDRESS}
+      Kafka__TokenEndpoint: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token
+      # PostgreSQL - the projections and the consumers' read positions
+      Postgres__Host: excel-importer-postgres
+      Postgres__Port: 5432
+      Postgres__Database: ExcelImporterDB
+      Postgres__User: ExcelImporter
+      Postgres__Password: ${EXCELIMPORT_POSTGRES_PASSWORD}
+      # Keycloak - the realm whose bearer tokens guard the API
+      Keycloak__ServerUrl: https://${KEYCLOAK_SERVER_HOSTNAME}
+      Keycloak__Realm: ${KEYCLOAK_REALM}
+      # OpenTelemetry
+      OpenTelemetry__OtlpEndpoint: ${OTLP_ENDPOINT}
+    networks:
+      - internal
+      - gaeco-network
+      - traefik-proxy
+    depends_on:
+      excel-importer-postgres:
+        condition: service_healthy
+    labels:
+      # The client app-excel-importer with Kafka access and its inbox to the event router.
+      - "app.client=app-excel-importer"
+      - "app.client.secret=${KEYCLOAK_CLIENT_SECRET}"
+      - "app.client.kafka=true"
+      - "app.client.inbox=true"
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-proxy"
+      - "traefik.http.routers.${STACK_NAME}-server.rule=Host(`excelimport.api.${DOMAIN}`)"
+      - "traefik.http.routers.${STACK_NAME}-server.entrypoints=https"
+      - "traefik.http.routers.${STACK_NAME}-server.tls.certresolver=letsencrypt"
+      - "traefik.http.services.${STACK_NAME}-server.loadbalancer.server.port=80"
+      - "traefik.http.routers.${STACK_NAME}-server.tls=true"
+
+  excel-importer-client:
+    image: ${IMAGE_BASE_PATH}/excel-importer-client:${EXCELIMPORT_CLIENT_TAG}
+    restart: unless-stopped
+    environment:
+      # VITE_API_URL is the only runtime value the federated bundle carries. The mount path reaches
+      # the host through the app.mfe.route label below, not through the image: VITE_MOUNT_PATH is
+      # read by StandaloneApp alone, and that is never part of what ships here.
+      VITE_API_URL: https://excelimport.api.${DOMAIN}
+    networks:
+      - gaeco-network
+    labels:
+      "app.client": "app-excel-importer"
+      "app.mfe.displayName": "Excel Import"
+      "app.mfe.description": "Imports Excel files into instances using a mapping document"
+      "app.mfe.iconPath": "/excel-importer.svg"
+      "app.mfe.entrypointPath": "/assets/remoteEntry.js"
+      "app.mfe.exposedModule": "App"
+      "app.mfe.route": "${MOUNT_ROUTE}"
+
+networks:
+  internal:
+  gaeco-network:
+    name: ${ENVIRONMENT_NETWORK}
+    external: true
+  traefik-proxy:
+    name: ${TRAEFIK_NETWORK}
+    external: true

@@ -1,0 +1,327 @@
+{
+  "ID": null,
+  "Identifier": "demo_raumliste",
+  "Name": "Demo Raumliste",
+  "Description": "Mapping of the demo room list onto IBPDI 2.0: portfolio, buildings, addresses, floors, spaces",
+  "Version": "1",
+  "Mappings": [
+    {
+      "ID": "50fa5061-2a5a-568c-83f4-8711ea706377",
+      "SourceApplication": 13,
+      "ClassificationMap": {
+        "ID": "8a9388b2-13c1-500f-b706-f9d4976d2dff",
+        "SourceClassificationName": "Portfolio",
+        "SourceClassificationParameterName": "",
+        "SourceClassificationParameterValue": null,
+        "TargetGuidelineId": "40ef66fb-51fb-4a9f-9a3e-e34e2a9e5c06",
+        "TargetGuidelineVersion": "2.0",
+        "TargetClassificationIdentifier": "https://ibpdi.org/ontology/2.0/Portfolio",
+        "SourceIdentifierParameter": "Portfolio"
+      },
+      "ParameterMappings": [
+        {
+          "ID": "cf4cb7b6-0355-5fed-82c7-9ba3043e5567",
+          "SourceParameter": "Portfolio",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Portfolio/Name",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        }
+      ]
+    },
+    {
+      "ID": "8b0399c2-e14d-5d71-9379-1daabdf80bd0",
+      "SourceApplication": 13,
+      "ClassificationMap": {
+        "ID": "2f3442d3-e4dc-5db7-996a-879041b500e9",
+        "SourceClassificationName": "Gebaeude",
+        "SourceClassificationParameterName": "",
+        "SourceClassificationParameterValue": null,
+        "TargetGuidelineId": "40ef66fb-51fb-4a9f-9a3e-e34e2a9e5c06",
+        "TargetGuidelineVersion": "2.0",
+        "TargetClassificationIdentifier": "https://ibpdi.org/ontology/2.0/Building",
+        "SourceIdentifierParameter": "Gebaeude-ID"
+      },
+      "ParameterMappings": [
+        {
+          "ID": "c44ab231-b448-5a48-8504-94346e766dfd",
+          "SourceParameter": "Gebaeude",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Building/Name",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "c64da0dc-8c39-5cea-bf24-c32b2bb27245",
+          "SourceParameter": "Baujahr",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Building/ConstructionYear",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "bc9066c2-9cf8-533a-8538-60322da4772e",
+          "SourceParameter": "Energieklasse",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Building/EnergyEfficiencyClass",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "18cf3afc-5482-54b2-aa19-10102b30923e",
+          "SourceParameter": "Stellplaetze",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Building/ParkingSpaces",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        }
+      ]
+    },
+    {
+      "ID": "50a2543a-c944-5efb-8d3a-b78acecd2c82",
+      "SourceApplication": 13,
+      "ClassificationMap": {
+        "ID": "914f9005-6faa-5254-87c3-a8daab94ce72",
+        "SourceClassificationName": "Adresse",
+        "SourceClassificationParameterName": "",
+        "SourceClassificationParameterValue": null,
+        "TargetGuidelineId": "40ef66fb-51fb-4a9f-9a3e-e34e2a9e5c06",
+        "TargetGuidelineVersion": "2.0",
+        "TargetClassificationIdentifier": "https://ibpdi.org/ontology/2.0/Address",
+        "SourceIdentifierParameter": "Gebaeude-ID"
+      },
+      "ParameterMappings": [
+        {
+          "ID": "e42f5e34-0180-5b69-a06a-58d025bdeab8",
+          "SourceParameter": "Strasse",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Address/StreetName",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "abafeda0-288e-5fa4-ab57-e8431122656b",
+          "SourceParameter": "Hausnummer",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Address/HouseNumber",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "d4a4b3c4-bfa1-5a2f-b128-facf3c7e5d9e",
+          "SourceParameter": "PLZ",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Address/PostalCode",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "3c937acd-814d-5cc2-8925-1322576c1468",
+          "SourceParameter": "Ort",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Address/City",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "cc18dda4-7544-550d-b466-3361ec387b1d",
+          "SourceParameter": "Breitengrad",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Address/DeprecatedLatitude",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "38545d9a-7c1b-5b0f-b7f3-bb8b23a01dc3",
+          "SourceParameter": "Laengengrad",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Address/DeprecatedLongitude",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        }
+      ]
+    },
+    {
+      "ID": "9ff3dd15-dcae-5438-89fe-d012f030dea6",
+      "SourceApplication": 13,
+      "ClassificationMap": {
+        "ID": "5dc1bb3d-0574-59e0-8682-eabf26b484d0",
+        "SourceClassificationName": "Geschoss",
+        "SourceClassificationParameterName": "",
+        "SourceClassificationParameterValue": null,
+        "TargetGuidelineId": "40ef66fb-51fb-4a9f-9a3e-e34e2a9e5c06",
+        "TargetGuidelineVersion": "2.0",
+        "TargetClassificationIdentifier": "https://ibpdi.org/ontology/2.0/Floor",
+        "SourceIdentifierParameter": "Geschoss-ID"
+      },
+      "ParameterMappings": [
+        {
+          "ID": "1e7968be-e733-5700-89da-8920215f8ace",
+          "SourceParameter": "Geschoss-ID",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Floor/FloorCode",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "57c8b16f-8172-5297-9b52-395d389f2cc8",
+          "SourceParameter": "Geschoss",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Floor/Name",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "87edb68f-ab74-514c-9b61-3d9b740973d2",
+          "SourceParameter": "Geschossnummer",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Floor/FloorNumber",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        }
+      ]
+    },
+    {
+      "ID": "14f1f25a-8c17-5f1b-b479-4ad944e13f7c",
+      "SourceApplication": 13,
+      "ClassificationMap": {
+        "ID": "2f23dab1-a434-535f-9f4a-969f11cd50e8",
+        "SourceClassificationName": "Raum",
+        "SourceClassificationParameterName": "",
+        "SourceClassificationParameterValue": null,
+        "TargetGuidelineId": "40ef66fb-51fb-4a9f-9a3e-e34e2a9e5c06",
+        "TargetGuidelineVersion": "2.0",
+        "TargetClassificationIdentifier": "https://ibpdi.org/ontology/2.0/Space",
+        "SourceIdentifierParameter": "Raum-ID"
+      },
+      "ParameterMappings": [
+        {
+          "ID": "90ab96b9-875a-5553-a1cd-1952a2779020",
+          "SourceParameter": "Raum",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Space/Name",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "4b795813-f07f-5d3a-81ca-59bc0f736e6d",
+          "SourceParameter": "Raumart",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Space/Type",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        },
+        {
+          "ID": "113467d2-b036-57e3-8cbc-71c379cacdd8",
+          "SourceParameter": "Personen max",
+          "TargetPropertyIdentifier": "https://ibpdi.org/ontology/2.0/Space/MaximumOccupancy",
+          "Direction": 0,
+          "SourceParameterValueType": null,
+          "IsBuiltIn": false,
+          "IsShared": false,
+          "UsageType": 0,
+          "LocationParameter": 0,
+          "SourceParameterValueUnits": null,
+          "IsFormula": false,
+          "SourceParameterValue": null
+        }
+      ]
+    }
+  ]
+}

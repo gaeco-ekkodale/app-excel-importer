@@ -1,0 +1,12 @@
+# Ignore file for Server/Api/Dockerfile, whose build context is the repository root. Everything is
+# excluded except what the server build needs: the root build files and the Server/ sources.
+*
+!global.json
+!Directory.Build.props
+!Directory.Packages.props
+!Server/
+Server/**/bin/
+Server/**/obj/
+Server/**/*.user
+Server/**/.vs/
+Server/**/logs/
