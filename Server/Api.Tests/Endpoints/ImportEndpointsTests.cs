@@ -733,25 +733,25 @@ public sealed class ImportEndpointsTests(ExcelImporterApp app) : TestBase<ExcelI
             return await WithDb(db => new ImportBatchService(db, logger).CompleteAsync(batchId, delivery, keepMissing, Ct));
         }
 
-        await Send(SentFile(building, address, "RONDO", withAddress: true));
-        var status = await Send(SentFile(building, address, "RONDO II", withAddress: false));
+        await Send(SentFile(building, address, "LINDENHOF", withAddress: true));
+        var status = await Send(SentFile(building, address, "LINDENHOF II", withAddress: false));
         var nodes = await WithDb(db => new ImportBatchService(db, logger).SentNodesAsync(source.Id).ToListAsync(Ct).AsTask());
         var relations = await WithDb(db => new ImportBatchService(db, logger).SentRelationsAsync(source.Id).ToListAsync(Ct).AsTask());
 
         Assert.Equal(ImportBatchStatus.Sent, status.Status);
-        Assert.Equal("""{"Name":"RONDO II"}""", Assert.Single(nodes).ValuesJson);
+        Assert.Equal("""{"Name":"LINDENHOF II"}""", Assert.Single(nodes).ValuesJson);
         Assert.Empty(relations);
 
         // Keeping what the file no longer has replaces only the nodes it has again, and adds to the relations.
-        await Send(SentFile(building, address, "RONDO", withAddress: true));
-        var kept = SentFile(building, address, "RONDO III", withAddress: false);
+        await Send(SentFile(building, address, "LINDENHOF", withAddress: true));
+        var kept = SentFile(building, address, "LINDENHOF III", withAddress: false);
         kept.Nodes[0].SentBefore = true;
         await Send(kept, keepMissing: true);
         nodes = await WithDb(db => new ImportBatchService(db, logger).SentNodesAsync(source.Id).ToListAsync(Ct).AsTask());
         relations = await WithDb(db => new ImportBatchService(db, logger).SentRelationsAsync(source.Id).ToListAsync(Ct).AsTask());
 
         Assert.Equal(
-            [("Address", """{"Street":"Hauptstr. 1"}"""), ("Building", """{"Name":"RONDO III"}""")],
+            [("Address", """{"Street":"Hauptstr. 1"}"""), ("Building", """{"Name":"LINDENHOF III"}""")],
             nodes.Select(node => (node.ClassificationIdentifier, node.ValuesJson)).Order());
         Assert.Equal([new RelationKey(address, "hasAddress", building)], relations);
     }

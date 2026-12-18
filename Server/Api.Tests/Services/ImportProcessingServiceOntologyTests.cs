@@ -67,9 +67,9 @@ public sealed class ImportProcessingServiceOntologyTests : IAsyncLifetime
         _metadataService.ResolveMappings(mappingDocument, resolver).Returns(new ResolvedMappingDocument(
             [Mapping(Portfolio), Mapping(Building), Mapping(Address)], []));
         _metadataService.GenerateMetadataNodes(first, Arg.Any<ResolvedMappingDocument>())
-            .Returns([NodeOf("Dekra", Portfolio), NodeOf("B-1", Building), NodeOf("B-1", Address)]);
+            .Returns([NodeOf("Westfund", Portfolio), NodeOf("B-1", Building), NodeOf("B-1", Address)]);
         _metadataService.GenerateMetadataNodes(second, Arg.Any<ResolvedMappingDocument>())
-            .Returns([NodeOf("Dekra", Portfolio), NodeOf("B-2", Building)]);
+            .Returns([NodeOf("Westfund", Portfolio), NodeOf("B-2", Building)]);
 
         // Act
         var result = await _database.ReadAsync(catalog =>
@@ -78,7 +78,7 @@ public sealed class ImportProcessingServiceOntologyTests : IAsyncLifetime
 
         // Assert - the relations of each row, in the order of the rows.
         Assert.Equal(
-            [("Dekra", HasBuilding, "B-1"), ("B-1", HasAddress, "B-1"), ("Dekra", HasBuilding, "B-2")],
+            [("Westfund", HasBuilding, "B-1"), ("B-1", HasAddress, "B-1"), ("Westfund", HasBuilding, "B-2")],
             result.Import.Relations.Select(relation => (
                 result.Import.Nodes[relation.Subject].Key.SourceId,
                 relation.PropertyUri,

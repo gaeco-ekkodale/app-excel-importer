@@ -109,12 +109,12 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     [Fact]
     public async Task EveryNode_IsUpsertedWithAllItsValues_UnderItsGuid()
     {
-        var result = await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"), (GrossFloorArea, "4200"))));
+        var result = await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"), (GrossFloorArea, "4200"))));
 
         var upserted = Assert.IsType<NodeUpserted>(Assert.Single(Contents()));
         Assert.Equal(await GuidOf(Building, "B-1"), Guid.Parse(upserted.NodeId));
         Assert.Equal(Building, upserted.Classification);
-        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "RONDO", [GrossFloorArea] = "4200" }, upserted.Values);
+        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "LINDENHOF", [GrossFloorArea] = "4200" }, upserted.Values);
         Assert.Equal(1, result.AddedNodeCount);
     }
 
@@ -133,13 +133,13 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     public async Task TheSameNodeAcrossRows_IsUpsertedOnce_WithTheLastRowWinning()
     {
         var result = await Deliver(
-            Model(Node("Dekra", Portfolio), Node("B-1", Building, (BuildingName, "RONDO"))),
-            Model(Node("Dekra", Portfolio), Node("B-1", Building, (GrossFloorArea, "4200"))),
-            Model(Node("Dekra", Portfolio), Node("B-1", Building, (BuildingName, "RONDO II"))));
+            Model(Node("Westfund", Portfolio), Node("B-1", Building, (BuildingName, "LINDENHOF"))),
+            Model(Node("Westfund", Portfolio), Node("B-1", Building, (GrossFloorArea, "4200"))),
+            Model(Node("Westfund", Portfolio), Node("B-1", Building, (BuildingName, "LINDENHOF II"))));
 
         Assert.Equal(2, result.NodeCount);
         var building = Contents().OfType<NodeUpserted>().Single(node => node.Classification == Building);
-        Assert.Equal("RONDO II", building.Values![BuildingName]);
+        Assert.Equal("LINDENHOF II", building.Values![BuildingName]);
         Assert.Equal("4200", building.Values[GrossFloorArea]);
     }
 
@@ -160,24 +160,24 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     [Fact]
     public async Task AChangedCell_SendsTheNodeWithAllItsValues()
     {
-        await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"), (GrossFloorArea, "4200"))));
+        await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"), (GrossFloorArea, "4200"))));
 
-        var result = await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO II"), (GrossFloorArea, "4200"))));
+        var result = await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF II"), (GrossFloorArea, "4200"))));
 
         var upserted = Assert.IsType<NodeUpserted>(Assert.Single(Contents()));
-        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "RONDO II", [GrossFloorArea] = "4200" }, upserted.Values);
+        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "LINDENHOF II", [GrossFloorArea] = "4200" }, upserted.Values);
         Assert.Equal((0, 1), (result.AddedNodeCount, result.UpdatedNodeCount));
     }
 
     [Fact]
     public async Task AnEmptiedCell_IsLeftOut_SoTheSnapshotWithdrawsIt()
     {
-        await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"), (GrossFloorArea, "4200"))));
+        await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"), (GrossFloorArea, "4200"))));
 
-        await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"))));
+        await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"))));
 
         var upserted = Assert.IsType<NodeUpserted>(Assert.Single(Contents()));
-        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "RONDO" }, upserted.Values);
+        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "LINDENHOF" }, upserted.Values);
     }
 
     [Fact]
@@ -185,7 +185,7 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     {
         await Deliver(BuildingWithAddress());
 
-        var result = await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"))));
+        var result = await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"))));
 
         var upserted = Assert.IsType<NodeUpserted>(Assert.Single(Contents()));
         Assert.Equal(await GuidOf(Building, "B-1"), Guid.Parse(upserted.NodeId));
@@ -199,7 +199,7 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     {
         await Deliver(BuildingWithAddress());
 
-        var result = await DeliverWith(keepMissing: true, models: Model(Node("B-1", Building, (BuildingName, "RONDO II"))));
+        var result = await DeliverWith(keepMissing: true, models: Model(Node("B-1", Building, (BuildingName, "LINDENHOF II"))));
 
         var contents = Contents();
         var address = contents.OfType<NodeUpserted>().Single(node => node.Classification == Address);
@@ -214,14 +214,14 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     public async Task ACellTheCallerMayNotWrite_IsSentWithTheValueLastSent()
     {
         // The rights filter took GrossFloorArea out of the file; the value last sent stays.
-        await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"), (GrossFloorArea, "4200"))));
+        await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"), (GrossFloorArea, "4200"))));
 
         await DeliverWith(
             mayWrite: (_, property) => property != GrossFloorArea,
-            models: Model(Node("B-1", Building, (BuildingName, "RONDO II"))));
+            models: Model(Node("B-1", Building, (BuildingName, "LINDENHOF II"))));
 
         var upserted = Assert.IsType<NodeUpserted>(Assert.Single(Contents()));
-        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "RONDO II", [GrossFloorArea] = "4200" }, upserted.Values);
+        Assert.Equal(new Dictionary<string, string?> { [BuildingName] = "LINDENHOF II", [GrossFloorArea] = "4200" }, upserted.Values);
     }
 
     [Fact]
@@ -229,7 +229,7 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     {
         await Deliver(BuildingWithAddress());
         var before = await GuidOf(Address, "B-1");
-        await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"))));
+        await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"))));
 
         await Deliver(BuildingWithAddress());
 
@@ -286,7 +286,7 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     [Fact]
     public async Task SendingFails_FailsTheBatch_KeepsWhatWasSentBefore_AndTheRetryIsANewBatch()
     {
-        await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"))));
+        await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"))));
         _producer.FailOn = sent => sent is RelationUpserted;
 
         await Assert.ThrowsAsync<InvalidOperationException>(() => Deliver(BuildingWithAddress()));
@@ -321,7 +321,7 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
     [Fact]
     public async Task AnUnknownOutcome_MarksTheBatchUnknown_SaysToImportAgain_AndKeepsWhatWasSentBefore()
     {
-        await Deliver(Model(Node("B-1", Building, (BuildingName, "RONDO"))));
+        await Deliver(Model(Node("B-1", Building, (BuildingName, "LINDENHOF"))));
         UnknownOn(sent => sent is BatchCompleted);
 
         var result = await Deliver(BuildingWithAddress());
@@ -411,7 +411,7 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
         await Deliver(BuildingWithAddress());
 
         var preview = await Preview(SourceId,
-            Model(Node("B-1", Building, (BuildingName, "RONDO II"))),
+            Model(Node("B-1", Building, (BuildingName, "LINDENHOF II"))),
             Model(Node("B-2", Building, (BuildingName, "Neu"))));
 
         Assert.Equal(1, preview.Added);
@@ -468,7 +468,7 @@ public sealed class ImportDeliveryServiceTests : IAsyncLifetime
 
     private static GraphDataModel BuildingWithAddress()
     {
-        var building = Node("B-1", Building, (BuildingName, "RONDO"));
+        var building = Node("B-1", Building, (BuildingName, "LINDENHOF"));
         var address = Node("B-1", Address, (Street, "Hauptstr. 1"));
         return Model([building, address], Relation(address, HasAddress, building));
     }

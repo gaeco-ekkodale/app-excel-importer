@@ -5,9 +5,7 @@
   of Server/ reads; _docker/nuget.config.example is the separate copy that becomes the Docker
   build secret. Keep the two in step.
 
-  nuget.config is git-ignored on purpose. CI does not use this file: the pipelines mount the
-  real config as a Docker build secret, declared as "id=nugetconfig" on the restore step in
-  the Dockerfiles.
+  nuget.config is git-ignored on purpose. CI does not use this file.
 -->
 <configuration>
   <packageSources>

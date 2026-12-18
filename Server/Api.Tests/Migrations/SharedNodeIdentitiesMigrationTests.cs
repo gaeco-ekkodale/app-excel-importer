@@ -41,15 +41,15 @@ public sealed class SharedNodeIdentitiesMigrationTests
             await db.Database.ExecuteSqlRawAsync(
                 """
                 INSERT INTO node_identities ("Id", "UseCaseId", "ClassificationIdentifier", "SourceId", "NodeId") VALUES
-                    (gen_random_uuid(), gen_random_uuid(), 'Portfolio', 'Dekra', gen_random_uuid()),
-                    (gen_random_uuid(), gen_random_uuid(), 'Portfolio', 'Dekra', gen_random_uuid()),
+                    (gen_random_uuid(), gen_random_uuid(), 'Portfolio', 'Westfund', gen_random_uuid()),
+                    (gen_random_uuid(), gen_random_uuid(), 'Portfolio', 'Westfund', gen_random_uuid()),
                     (gen_random_uuid(), gen_random_uuid(), 'Portfolio', 'ekkodale', gen_random_uuid());
                 """,
                 Ct);
 
             await db.Database.MigrateAsync(Ct);
 
-            Assert.Equal(1, await db.NodeIdentities.CountAsync(node => node.SourceId == "Dekra", Ct));
+            Assert.Equal(1, await db.NodeIdentities.CountAsync(node => node.SourceId == "Westfund", Ct));
             Assert.Equal(1, await db.NodeIdentities.CountAsync(node => node.SourceId == "ekkodale", Ct));
         }
         finally

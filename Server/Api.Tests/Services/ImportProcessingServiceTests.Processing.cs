@@ -47,7 +47,7 @@ public partial class ImportProcessingServiceTests
 
         var nodes = new List<Node>
         {
-            NodeOf("Dekra", Portfolio),
+            NodeOf("Westfund", Portfolio),
             NodeOf("1000000001", Building),
         };
 
@@ -55,7 +55,7 @@ public partial class ImportProcessingServiceTests
         {
             new()
             {
-                Subject = new NodeRef { Id = "Dekra", ClassificationIdentifier = Portfolio },
+                Subject = new NodeRef { Id = "Westfund", ClassificationIdentifier = Portfolio },
                 PropertyUri = HasBuilding,
                 Object = new NodeRef { Id = "1000000001", ClassificationIdentifier = Building },
             },
@@ -77,7 +77,7 @@ public partial class ImportProcessingServiceTests
         // Assert
         Assert.Equal(1, result.ImportedRowCount);
         Assert.Equal(
-            [new SourceNodeKey(Portfolio, "Dekra"), new SourceNodeKey(Building, "1000000001")],
+            [new SourceNodeKey(Portfolio, "Westfund"), new SourceNodeKey(Building, "1000000001")],
             result.Import.Nodes.Select(node => node.Key));
         Assert.Equal([new ImportRelation(0, HasBuilding, 1)], result.Import.Relations);
 
@@ -96,7 +96,7 @@ public partial class ImportProcessingServiceTests
 
         _metadataService.ResolveMappings(mappingDocument, resolver).Returns(new ResolvedMappingDocument([], []));
         _metadataService.GenerateMetadataNodes(Arg.Any<ImportRow>(), Arg.Any<ResolvedMappingDocument>())
-            .Returns([NodeOf("Dekra", Portfolio), NodeOf("Dekra", Portfolio)]);
+            .Returns([NodeOf("Westfund", Portfolio), NodeOf("Westfund", Portfolio)]);
         _graphService.GenerateRelationsFromMetadata(Arg.Any<List<Node>>(), Arg.Any<RelationRules>()).Returns([]);
 
         // Act
@@ -105,7 +105,7 @@ public partial class ImportProcessingServiceTests
 
         // Assert
         Assert.Equal(2, result.ImportedRowCount);
-        Assert.Equal(new SourceNodeKey(Portfolio, "Dekra"), Assert.Single(result.Import.Nodes).Key);
+        Assert.Equal(new SourceNodeKey(Portfolio, "Westfund"), Assert.Single(result.Import.Nodes).Key);
     }
 
     [Fact]
@@ -170,7 +170,7 @@ public partial class ImportProcessingServiceTests
 
         _metadataService.ResolveMappings(mappingDocument, resolver).Returns(new ResolvedMappingDocument([], []));
         _metadataService.GenerateMetadataNodes(Arg.Any<ImportRow>(), Arg.Any<ResolvedMappingDocument>())
-            .Returns(_ => [NodeOf("Dekra", Portfolio)]);
+            .Returns(_ => [NodeOf("Westfund", Portfolio)]);
         _graphService.GenerateRelationsFromMetadata(Arg.Any<List<Node>>(), Arg.Any<RelationRules>()).Returns([]);
 
         // Act

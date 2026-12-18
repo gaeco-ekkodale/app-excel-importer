@@ -156,8 +156,8 @@ public sealed class TestAuthHandler(
     : AuthenticationHandler<AuthenticationSchemeOptions>(options, logger, encoder)
 {
     public const string SchemeName = "Test";
-    public const string UserName = "eric";
-    public const string Sub = "4f1c2b7e-sub-of-eric";
+    public const string UserName = "planner";
+    public const string Sub = "4f1c2b7e-sub-of-planner";
     public static readonly string[] Groups = ["/Planners", "/Planners/North"];
 
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()

@@ -9,8 +9,8 @@
 # under that license.
 
 # Local development: published host ports, http/localhost URLs and build-from-source.
-# `docker compose up` merges this file with docker-compose.yml, and the job package of
-# tools-app-registry merges both into the packaged -local variant. The package keeps the
+# `docker compose up` merges this file with docker-compose.yml, and packaging the app
+# merges both into the packaged -local variant. The package keeps the
 # build: sections; harmless, because the orchestrator pulls the image first and only falls
 # back to build (which then no-ops on the missing context) if the pull fails.
 name: excelimport
@@ -50,7 +50,6 @@ services:
 
 secrets:
   nugetconfig:
-    # The NuGet config next to this file, holding the credentials for the private Azure feed.
-    # Git-ignored, so create it from nuget.config.example once per clone. The pipelines build the
-    # image with Dockerfile_Pipe and never read this section.
+    # The NuGet config next to this file, holding the credentials for the gaeco feed (GitHub Packages).
+    # Git-ignored, so create it from nuget.config.example once per clone. CI does not read it.
     file: ./nuget.config

@@ -43,7 +43,7 @@ public class GraphProcessingServiceTests
     {
         // Act
         var result = _graphProcessingService.GenerateRelationsFromMetadata(
-            [NodeOf("Dekra", Portfolio), NodeOf("1000000001", Building)], RelationRules.Empty);
+            [NodeOf("Westfund", Portfolio), NodeOf("1000000001", Building)], RelationRules.Empty);
 
         // Assert
         Assert.Empty(result);
@@ -54,12 +54,12 @@ public class GraphProcessingServiceTests
     {
         // Act
         var result = _graphProcessingService.GenerateRelationsFromMetadata(
-            [NodeOf("Dekra", Portfolio), NodeOf("1000000001", Building)],
+            [NodeOf("Westfund", Portfolio), NodeOf("1000000001", Building)],
             Rules(Relation([Portfolio], HasBuilding, [Building])));
 
         // Assert
         var relation = Assert.Single(result);
-        Assert.Equal("Dekra", relation.Subject.Id);
+        Assert.Equal("Westfund", relation.Subject.Id);
         Assert.Equal(Portfolio, relation.Subject.ClassificationIdentifier);
         Assert.Equal(HasBuilding, relation.PropertyUri);
         Assert.Equal("1000000001", relation.Object.Id);
@@ -88,7 +88,7 @@ public class GraphProcessingServiceTests
     {
         // Act
         var result = _graphProcessingService.GenerateRelationsFromMetadata(
-            [NodeOf("Dekra", Portfolio), NodeOf("1000000001", Building), NodeOf("1000000001", Address)],
+            [NodeOf("Westfund", Portfolio), NodeOf("1000000001", Building), NodeOf("1000000001", Address)],
             Rules(Relation([Portfolio], HasBuilding, [Building]), Relation([Building], HasAddress, [Address])));
 
         // Assert
@@ -102,12 +102,12 @@ public class GraphProcessingServiceTests
     {
         // Act: the predicate allows two object classes, and the row has a node of each.
         var result = _graphProcessingService.GenerateRelationsFromMetadata(
-            [NodeOf("Dekra", Portfolio), NodeOf("S-1", Site), NodeOf("1000000001", Building)],
+            [NodeOf("Westfund", Portfolio), NodeOf("S-1", Site), NodeOf("1000000001", Building)],
             Rules(Relation([Portfolio], HasBuilding, [Building, Site])));
 
         // Assert: objects in ordinal order of their classification.
         Assert.Equal(
-            [("Dekra", HasBuilding, "1000000001"), ("Dekra", HasBuilding, "S-1")],
+            [("Westfund", HasBuilding, "1000000001"), ("Westfund", HasBuilding, "S-1")],
             result.Select(relation => (relation.Subject.Id, relation.PropertyUri, relation.Object.Id)));
     }
 
@@ -116,12 +116,12 @@ public class GraphProcessingServiceTests
     {
         // Act
         var result = _graphProcessingService.GenerateRelationsFromMetadata(
-            [NodeOf("Dekra", Portfolio), NodeOf("Other", Portfolio), NodeOf("B-1", Building), NodeOf("B-2", Building)],
+            [NodeOf("Westfund", Portfolio), NodeOf("Other", Portfolio), NodeOf("B-1", Building), NodeOf("B-2", Building)],
             Rules(Relation([Portfolio], HasBuilding, [Building])));
 
         // Assert
         Assert.Equal(
-            [("Dekra", "B-1"), ("Other", "B-1")],
+            [("Westfund", "B-1"), ("Other", "B-1")],
             result.Select(relation => (relation.Subject.Id, relation.Object.Id)));
     }
 
@@ -158,7 +158,7 @@ public class GraphProcessingServiceTests
     {
         // Act: the rule's target classification is not among the nodes.
         var result = _graphProcessingService.GenerateRelationsFromMetadata(
-            [NodeOf("Dekra", Portfolio)],
+            [NodeOf("Westfund", Portfolio)],
             Rules(Relation([Portfolio], HasBuilding, [Building])));
 
         // Assert

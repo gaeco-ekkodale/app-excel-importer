@@ -7,8 +7,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01-Application", "01-Applic
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "02-Tests", "02-Tests", "{14E98BFC-D7F2-4DF5-AA7B-75C5D60E4C8F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "_build", "build\_build.csproj", "{E39E5629-F5F1-4FBD-A61F-509B07B6E1FF}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api", "Server\Api\Api.csproj", "{3D69272B-0916-48D4-97B2-117CF69633D0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Server\Domain\Domain.csproj", "{F0FD8577-887B-4D32-8740-770D09A9009B}"
@@ -29,12 +27,6 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E39E5629-F5F1-4FBD-A61F-509B07B6E1FF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E39E5629-F5F1-4FBD-A61F-509B07B6E1FF}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{E39E5629-F5F1-4FBD-A61F-509B07B6E1FF}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{E39E5629-F5F1-4FBD-A61F-509B07B6E1FF}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E39E5629-F5F1-4FBD-A61F-509B07B6E1FF}.Release|x64.ActiveCfg = Release|Any CPU
-		{E39E5629-F5F1-4FBD-A61F-509B07B6E1FF}.Release|x86.ActiveCfg = Release|Any CPU
 		{3D69272B-0916-48D4-97B2-117CF69633D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{3D69272B-0916-48D4-97B2-117CF69633D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3D69272B-0916-48D4-97B2-117CF69633D0}.Debug|x64.ActiveCfg = Debug|Any CPU

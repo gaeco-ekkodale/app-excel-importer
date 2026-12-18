@@ -51,6 +51,10 @@ Server in local mode, and a NuGet source with the `Gaeco.*` and `Guideline.Model
    | `start.bat nobuild` | mode 1 with the tags in `_docker/.env` |
    | `start.bat demo` | imports `_docker/demo/Demo_Raumliste.xlsx` with its mapping into the use case `Demo` (after the core demo seed) |
 
+   `start.bat demo` takes the stack's values from the `.env` of the gaeco repository and the helper
+   `gaeco_demo` from its `demodata/lib`: set `GAECO_EXT_DIR` to the gaeco repository (default `../gaeco`,
+   then `../gaeco-ext`).
+
    The channel picks the images of mode 1: `1` latest-dev, `2` latest-test, `3` latest, `4` the tags in
    `_docker/.env`. Modes 1 and 2 offer a clean start, which deletes the app's data. A missing
    `_docker/.env` is created from `.env.example`.

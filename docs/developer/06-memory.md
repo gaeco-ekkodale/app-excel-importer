@@ -32,7 +32,7 @@ once per request.
 
 ## Runtime settings
 
-Set in `Server/Api/Dockerfile` and `Server/Api/Dockerfile_Pipe`:
+Set in `Server/Api/Dockerfile` (the CI image sets the same):
 
 | Setting | Value | Why |
 | --- | --- | --- |
